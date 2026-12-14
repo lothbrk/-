@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeutschPro - منصة التحضير المتكاملة لامتحان A2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #0f172a;
+        }
+        .german-text {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            direction: ltr;
+        }
+        /* تأثير البطاقة ثلاثية الأبعاد */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .backface-hidden { backface-visibility: hidden; }
+        
+        /* إخفاء شريط التمرير مع الحفاظ على التمرير */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* حركات انتقالية سلسة */
+        .tab-content {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-400 selection:text-slate-900">
+
+    <!-- الشريط العلوي الزجاجي الحديث (Glassmorphism Header) -->
+    <header class="bg-slate-900/95 backdrop-blur-md text-white sticky top-0 z-50 border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center gap-4">
+            <!-- الشعار -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-slate-800 via-red-600 to-amber-400 p-0.5 shadow-md">
+                    <div class="w-full h-full bg-slate-900 rounded-[14px] flex items-center justify-center font-black text-amber-400 text-lg german-text">
+                        DE
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg sm:text-xl font-black tracking-tight german-text bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">DeutschPro</h1>
+                        <span class="bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px] font-extrabold px-2 py-0.5 rounded-full">A0 ➔ A2</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 hidden sm:block">منصتك المتكاملة لاجتياز امتحان اللغة الألمانية</p>
+                </div>
+            </div>
+
+            <!-- شريط التقدم والنقاط -->
+            <div class="flex items-center gap-3 sm:gap-5 bg-slate-800/80 border border-slate-700/80 px-4 py-2 rounded-2xl">
+                <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                        <i class="fa-solid fa-fire text-sm"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs font-black text-white leading-none" id="xp-counter">0</div>
+                        <div class="text-[10px] text-slate-400">نقطة خبرة</div>
+                    </div>
+                </div>
+                <div class="h-6 w-px bg-slate-700"></div>
+                <div class="flex flex-col items-end">
+                    <span id="level-badge" class="text-xs font-extrabold text-emerald-400 flex items-center gap-1">
+                        <i class="fa-solid fa-medal"></i> مبتدئ A0
+                    </span>
+                    <div class="w-20 sm:w-28 h-1.5 bg-slate-700 rounded-full mt-1 overflow-hidden">
+                        <div id="xp-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 to-amber-400 rounded-full transition-all duration-500" style="width: 5%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- شريط التنقل العصري (Modern Pill Navigation) -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-slate-200/80 sticky top-[65px] z-40">
+        <div class="max-w-7xl mx-auto px-4 flex overflow-x-auto gap-2 py-3 no-scrollbar">
+            <button onclick="switchTab('basics')" id="tab-basics" class="nav-btn active flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all bg-slate-900 text-white shadow-md shadow-slate-900/10">
+                <i class="fa-solid fa-font text-amber-400"></i> 1. الأساسيات والنطق
+            </button>
+            <button onclick="switchTab('vocab')" id="tab-vocab" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
+                <i class="fa-solid fa-layer-group text-blue-500"></i> 2. القاموس الشامل
+            </button>
+            <button onclick="switchTab('dialogues')" id="tab-dialogues" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
+                <i class="fa-solid fa-comments text-emerald-500"></i> 3. المحادثات (Sprechen)
+            </button>
+            <button onclick="switchTab('grammar')" id="tab-grammar" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
+                <i class="fa-solid fa-book-open text-purple-500"></i> 4. كل القواعد (16)
+            </button>
+            <button onclick="switchTab('exam_prep')" id="tab-exam_prep" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
+                <i class="fa-solid fa-file-signature text-rose-500"></i> 5. القراءة والكتابة A2
+            </button>
+            <button onclick="switchTab('builder')" id="tab-builder" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
+                <i class="fa-solid fa-puzzle-piece text-indigo-500"></i> 6. بناء الجمل
+            </button>
+            <button onclick="switchTab('quiz')" id="tab-quiz" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
+                <i class="fa-solid fa-bullseye text-amber-500"></i> 7. امتحان تجريبي
+            </button>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- =========================================================
+             القسم 1: الأساسيات الكاملة (A0)
+             ========================================================= -->
+        <section id="section-basics" class="tab-content space-y-6">
+            <div class="bg-gradient-to-l from-slate-900 to-slate-800 text-white p-6 rounded-3xl shadow-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <span class="bg-amber-500 text-slate-900 text-xs font-black px-3 py-1 rounded-full">المرحلة الأولى A0</span>
+                    <h2 class="text-xl sm:text-2xl font-black mt-2">الأبجدية، النطق، الأرقام والوقت</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">اضغط على أي بطاقة لسماع النطق الألماني الصحيح مباشرة.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm px-4 py-3 rounded-2xl border border-white/10 text-xs text-amber-300 font-bold">
+                    <i class="fa-solid fa-volume-high ml-1"></i> الصوت التفاعلي مفعّل
+                </div>
+            </div>
+
+            <!-- الأبجدية الألمانية الكاملة (30 حرف) -->
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-base font-extrabold text-slate-800 flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-spell-check"></i></span>
+                        الأبجدية الألمانية الكاملة (Das Alphabet - 30 حرفاً)
+                    </h3>
+                    <span class="text-xs text-slate-400 font-semibold hidden sm:inline">الحروف المميزة بالأصفر</span>
+                </div>
+                <div class="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-10 gap-2.5" id="alphabet-grid"></div>
+            </div>
+
+            <!-- التركيبات الصوتية -->
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80">
+                <h3 class="text-base font-extrabold text-slate-800 mb-4 flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-ear-listen"></i></span>
+                    أهم قواعد النطق والتركيبات الصوتية
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="phonetics-grid"></div>
+            </div>
+
+            <!-- الأرقام والأيام والأشهر -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80">
+                    <h3 class="text-base font-extrabold text-slate-800 mb-4 flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-hashtag"></i></span>
+                        الأرقام الأساسية (Die Zahlen)
+                    </h3>
+                    <div class="grid grid-cols-3 sm:grid-cols-4 gap-2.5" id="numbers-grid"></div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80">
+                    <h3 class="text-base font-extrabold text-slate-800 mb-4 flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center"><i class="fa-solid fa-calendar-days"></i></span>
+                        أيام الأسبوع والأشهر (Wochentage & Monate)
+                    </h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="days-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             القسم 2: القاموس والبطاقات المصنفة (A1 & A2 الشامل)
+             ========================================================= -->
+        <section id="section-vocab" class="tab-content hidden space-y-6">
+            <!-- شريط التحكم والبحث -->
+            <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-200/80 flex flex-col lg:flex-row justify-between items-center gap-4">
+                <div>
+                    <h2 class="text-xl font-black text-slate-800">قاموس مفردات امتحان A1 - A2</h2>
+                    <div class="flex items-center gap-3 mt-1 text-xs font-bold">
+                        <span class="flex items-center gap-1 text-blue-600"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> مذكر (der)</span>
+                        <span class="flex items-center gap-1 text-rose-600"><span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span> مؤنث (die)</span>
+                        <span class="flex items-center gap-1 text-emerald-600"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> محايد (das)</span>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
+                    <div class="relative flex-grow sm:flex-grow-0">
+                        <input type="text" id="vocab-search" oninput="filterVocab()" placeholder="ابحث بالألمانية أو العربية..." class="w-full sm:w-56 bg-slate-100 border border-slate-200 text-slate-800 text-xs font-semibold rounded-2xl pr-9 pl-4 py-2.5 outline-none focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition">
+                        <i class="fa-solid fa-search text-slate-400 text-xs absolute right-3.5 top-3"></i>
+                    </div>
+                    <select id="vocab-category-select" onchange="filterVocab()" class="bg-slate-100 border border-slate-200 text-slate-800 text-xs font-bold rounded-2xl px-4 py-2.5 outline-none focus:border-amber-500 cursor-pointer">
+                        <option value="all">جميع المواضيع (10 أقسام)</option>
+                        <option value="basics">التعارف والوقت (A1)</option>
+                        <option value="family">العائلة والمجتمع (A1)</option>
+                        <option value="housing">السكن والأثاث (A1-A2)</option>
+                        <option value="food">الطعام والمطعم (A1-A2)</option>
+                        <option value="shopping">التسوق والملابس (A1-A2)</option>
+                        <option value="travel">السفر والمواصلات (A1-A2)</option>
+                        <option value="work">العمل والدراسة (A2)</option>
+                        <option value="health">الصحة والجسم (A2)</option>
+                        <option value="weather">الطقس والطبيعة (A2)</option>
+                        <option value="verbs">أهم الأفعال والصفات (A1-A2)</option>
+                    </select>
+                    <div class="flex bg-slate-100 p-1 rounded-2xl border border-slate-200">
+                        <button onclick="toggleVocabView('cards')" id="btn-view-cards" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm transition"><i class="fa-solid fa-clone ml-1"></i> بطاقات</button>
+                        <button onclick="toggleVocabView('list')" id="btn-view-list" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition"><i class="fa-solid fa-list ml-1"></i> قائمة</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- عرض البطاقات التفاعلية -->
+            <div id="vocab-cards-view" class="max-w-lg mx-auto pt-2">
+                <div class="perspective-1000 w-full h-80 cursor-pointer group" onclick="flipCard()">
+                    <div id="flashcard-inner" class="relative w-full h-full transform-style-3d shadow-xl shadow-slate-200/80 rounded-3xl">
+                        <!-- الوجه الأمامي -->
+                        <div class="absolute w-full h-full backface-hidden bg-white rounded-3xl border border-slate-200 p-6 flex flex-col justify-between items-center text-center group-hover:border-amber-400 transition-colors">
+                            <div class="w-full flex justify-between items-center">
+                                <span id="card-badge" class="bg-slate-900 text-white text-xs font-extrabold px-3 py-1 rounded-full">A1</span>
+                                <button onclick="event.stopPropagation(); speakCurrentCard()" class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 hover:bg-amber-500 hover:text-white flex items-center justify-center transition-all shadow-sm" title="استمع للنطق">
+                                    <i class="fa-solid fa-volume-high text-base"></i>
+                                </button>
+                            </div>
+                            <div class="my-auto px-2">
+                                <span id="card-article" class="text-xl font-extrabold block mb-1 german-text">der</span>
+                                <h3 id="card-word" class="text-3xl sm:text-4xl font-black text-slate-800 german-text tracking-tight">Apfel</h3>
+                            </div>
+                            <div class="text-xs text-slate-400 font-semibold flex items-center gap-1.5 bg-slate-50 px-4 py-1.5 rounded-full">
+                                <i class="fa-solid fa-rotate"></i> اضغط على البطاقة لرؤية المعنى والمثال
+                            </div>
+                        </div>
+
+                        <!-- الوجه الخلفي -->
+                        <div class="absolute w-full h-full backface-hidden bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-6 flex flex-col justify-between items-center text-center rotate-y-180 border border-slate-700">
+                            <div class="w-full flex justify-between items-center">
+                                <span class="text-xs font-bold text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">الترجمة والمثال</span>
+                                <button onclick="event.stopPropagation(); speakCurrentExample()" class="w-10 h-10 rounded-2xl bg-white/10 text-amber-400 hover:bg-amber-500 hover:text-slate-900 flex items-center justify-center transition" title="استمع للمثال">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                </button>
+                            </div>
+                            <div class="my-auto w-full">
+                                <h3 id="card-meaning" class="text-2xl sm:text-3xl font-black text-amber-400 mb-4">تفاحة</h3>
+                                <div class="bg-white/5 border border-white/10 p-4 rounded-2xl w-full">
+                                    <p id="card-example-de" class="text-sm sm:text-base font-bold german-text text-white mb-1.5">Ich esse einen Apfel.</p>
+                                    <p id="card-example-ar" class="text-xs text-slate-300">أنا آكل تفاحة.</p>
+                                </div>
+                            </div>
+                            <span class="text-xs text-slate-400">اضغط للعودة للكلمة</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أزرار التحكم بالبطاقات -->
+                <div class="flex items-center justify-between gap-3 mt-6">
+                    <button onclick="prevCard()" class="flex-1 py-3.5 bg-white border border-slate-200 rounded-2xl font-bold text-slate-700 hover:bg-slate-50 shadow-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrow-right"></i> السابق
+                    </button>
+                    <div class="px-4 py-2 bg-slate-200/70 rounded-2xl text-xs font-black text-slate-700" id="card-progress">1 / 10</div>
+                    <button onclick="nextCard()" class="flex-1 py-3.5 bg-slate-900 text-white rounded-2xl font-bold hover:bg-slate-800 shadow-md transition flex items-center justify-center gap-2">
+                        التالي <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- عرض القائمة الكاملة -->
+            <div id="vocab-list-view" class="hidden bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="overflow-x-auto max-h-[540px]">
+                    <table class="w-full text-right text-sm">
+                        <thead class="bg-slate-900 text-white sticky top-0 z-10">
+                            <tr>
+                                <th class="p-4 text-xs font-bold">المستوى</th>
+                                <th class="p-4 text-xs font-bold">الكلمة بالألمانية</th>
+                                <th class="p-4 text-xs font-bold">المعنى بالعربية</th>
+                                <th class="p-4 text-xs font-bold hidden sm:table-cell">مثال تطبيقي</th>
+                                <th class="p-4 text-xs font-bold text-center">نطق</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vocab-table-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             القسم 3: المحادثات اليومية الصوتية (Sprechen A1-A2)
+             ========================================================= -->
+        <section id="section-dialogues" class="tab-content hidden space-y-6">
+            <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-200/80 space-y-4">
+                <div>
+                    <h2 class="text-xl font-black text-slate-800">محادثات شاملة ومواقف امتحان التحدث (Sprechen A2)</h2>
+                    <p class="text-xs text-slate-500 mt-1">اختر الموقف التدريبي من القائمة، واضغط على أي فقاعة محادثة لسماع النطق.</p>
+                </div>
+                <div class="flex flex-wrap gap-2" id="dialogue-tabs"></div>
+            </div>
+
+            <!-- واجهة الدردشة الحديثة -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 max-w-4xl mx-auto overflow-hidden">
+                <div class="bg-slate-900 text-white p-5 flex flex-wrap justify-between items-center gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center">
+                            <i class="fa-solid fa-headset text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 id="diag-title" class="text-lg font-extrabold text-white">التعارف لأول مرة</h3>
+                                <span id="diag-level" class="bg-amber-500 text-slate-900 text-[10px] font-black px-2.5 py-0.5 rounded-full">A1</span>
+                            </div>
+                            <p class="text-xs text-slate-400">اضغط على الجملة للاستماع الفردي أو شغل الحوار كاملاً</p>
+                        </div>
+                    </div>
+                    <button onclick="playFullDialogue()" class="px-5 py-2.5 bg-amber-500 text-slate-900 rounded-2xl text-xs font-black hover:bg-amber-400 transition flex items-center gap-2 shadow-md">
+                        <i class="fa-solid fa-play"></i> تشغيل الحوار كاملاً
+                    </button>
+                </div>
+                <div id="dialogue-messages" class="p-6 space-y-4 bg-slate-50/70"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             القسم 4: القواعد الشاملة الكاملة (16 قاعدة A1 & A2)
+             ========================================================= -->
+        <section id="section-grammar" class="tab-content hidden space-y-6">
+            <div class="flex flex-wrap justify-between items-center gap-4 bg-white p-5 rounded-3xl shadow-sm border border-slate-200/80">
+                <div>
+                    <h2 class="text-xl font-black text-slate-800">موسوعة قواعد اللغة الألمانية الكاملة (A1 + A2)</h2>
+                    <p class="text-xs text-slate-500 mt-1">16 قاعدة شاملة تغطي كل المنهج المطلوب للامتحان مع أمثلة صوتية.</p>
+                </div>
+                <div class="flex bg-slate-100 p-1 rounded-2xl border border-slate-200">
+                    <button onclick="filterGrammar('all', this)" class="gram-filter px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm transition">كل القواعد (16)</button>
+                    <button onclick="filterGrammar('A1', this)" class="gram-filter px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition">قواعد A1 (8)</button>
+                    <button onclick="filterGrammar('A2', this)" class="gram-filter px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition">قواعد A2 (8)</button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="grammar-grid"></div>
+        </section>
+
+        <!-- =========================================================
+             القسم 5: التحضير لامتحان القراءة والكتابة (Lesen & Schreiben A2)
+             ========================================================= -->
+        <section id="section-exam_prep" class="tab-content hidden space-y-6">
+            <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-200/80 flex flex-wrap justify-between items-center gap-4">
+                <div>
+                    <h2 class="text-xl font-black text-slate-800">ورشة امتحان A2: الكتابة (Schreiben) والقراءة (Lesen)</h2>
+                    <p class="text-xs text-slate-500 mt-1">قوالب رسائل جاهزة للحفظ ونصوص فهم المقروء المطابقة لامتحان Goethe / telc.</p>
+                </div>
+                <div class="flex bg-slate-100 p-1 rounded-2xl border border-slate-200">
+                    <button onclick="switchExamSub('writing', this)" class="exam-sub-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm transition">نماذج الرسائل (Schreiben)</button>
+                    <button onclick="switchExamSub('reading', this)" class="exam-sub-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition">نصوص القراءة (Lesen)</button>
+                </div>
+            </div>
+
+            <!-- قسم نماذج الرسائل -->
+            <div id="exam-writing-view" class="grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
+
+            <!-- قسم نصوص القراءة -->
+            <div id="exam-reading-view" class="hidden space-y-6 max-w-4xl mx-auto"></div>
+        </section>
+
+        <!-- =========================================================
+             القسم 6: مختبر بناء الجمل (Satzbau Trainer)
+             ========================================================= -->
+        <section id="section-builder" class="tab-content hidden max-w-3xl mx-auto">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-200/80 space-y-6">
+                <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="bg-indigo-100 text-indigo-700 text-xs font-black px-3 py-1 rounded-full">تدريب عملي</span>
+                        <h2 class="text-xl font-black text-slate-800 mt-2">مختبر بناء الجمل (Satzbau)</h2>
+                        <p class="text-xs text-slate-500 mt-1">رتّب الكلمات لتكوين جملة ألمانية صحيحة (تذكر قاعدة موقع الفعل!)</p>
+                    </div>
+                    <span id="builder-progress" class="bg-slate-900 text-white text-xs font-black px-4 py-2 rounded-2xl">1 / 6</span>
+                </div>
+
+                <div class="bg-gradient-to-r from-amber-50 to-orange-50 p-5 rounded-2xl border border-amber-200/80 text-center">
+                    <span class="text-xs text-amber-700 font-bold block mb-1">المعنى المطلوب تكوينه:</span>
+                    <p id="builder-target-ar" class="text-lg sm:text-xl font-black text-slate-800">أنا أتعلم اللغة الألمانية منذ شهرين.</p>
+                </div>
+
+                <!-- منطقة تركيب الجملة -->
+                <div id="builder-answer-zone" class="min-h-[72px] p-4 bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl flex flex-wrap gap-2.5 items-center justify-center german-text transition-all">
+                    <span class="text-slate-400 text-xs font-sans">اضغط على الكلمات في الأسفل لترتيبها هنا...</span>
+                </div>
+
+                <!-- الكلمات المبعثرة -->
+                <div id="builder-words-pool" class="flex flex-wrap gap-2.5 justify-center german-text py-2"></div>
+
+                <div id="builder-feedback" class="hidden p-4 rounded-2xl text-sm font-bold text-center"></div>
+
+                <div class="flex gap-3 pt-2">
+                    <button onclick="resetBuilder()" class="px-5 py-3.5 bg-slate-100 text-slate-700 rounded-2xl font-bold text-xs hover:bg-slate-200 transition">
+                        <i class="fa-solid fa-rotate-left ml-1"></i> إعادة
+                    </button>
+                    <button onclick="checkBuilderSentence()" class="flex-1 py-3.5 bg-slate-900 text-white rounded-2xl font-extrabold text-sm hover:bg-slate-800 shadow-md transition">
+                        تحقق من الجملة
+                    </button>
+                    <button onclick="nextBuilderSentence()" id="builder-next-btn" class="hidden px-6 py-3.5 bg-emerald-600 text-white rounded-2xl font-extrabold text-sm hover:bg-emerald-700 shadow-md transition">
+                        التالي <i class="fa-solid fa-arrow-left mr-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             القسم 7: الاختبارات الشاملة (A1 / A2 / شامل)
+             ========================================================= -->
+        <section id="section-quiz" class="tab-content hidden max-w-2xl mx-auto">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-200/80">
+                <div id="quiz-start-screen" class="text-center space-y-6 py-4">
+                    <div class="w-20 h-20 bg-gradient-to-br from-amber-400 to-orange-500 text-slate-900 rounded-3xl flex items-center justify-center mx-auto text-3xl shadow-lg shadow-amber-500/20">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-black text-slate-800">محاكي اختبار اللغة الألمانية</h2>
+                        <p class="text-sm text-slate-500 mt-1">اختر المستوى الذي تود اختبار جاهزيتك فيه الآن</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+                        <button onclick="startQuiz('A1')" class="p-5 rounded-2xl border-2 border-slate-200 hover:border-amber-500 hover:bg-amber-50/50 transition text-center group">
+                            <span class="block font-black text-xl text-slate-800 group-hover:text-amber-600 german-text">A1</span>
+                            <span class="text-xs font-bold text-slate-500 mt-1 block">اختبار المبتدئين</span>
+                        </button>
+                        <button onclick="startQuiz('A2')" class="p-5 rounded-2xl border-2 border-slate-200 hover:border-blue-500 hover:bg-blue-50/50 transition text-center group">
+                            <span class="block font-black text-xl text-slate-800 group-hover:text-blue-600 german-text">A2</span>
+                            <span class="text-xs font-bold text-slate-500 mt-1 block">اختبار ما قبل المتوسط</span>
+                        </button>
+                        <button onclick="startQuiz('ALL')" class="p-5 rounded-2xl bg-slate-900 text-white hover:bg-slate-800 shadow-lg transition text-center">
+                            <span class="block font-black text-xl text-amber-400">شامل A1-A2</span>
+                            <span class="text-xs font-semibold text-slate-300 mt-1 block">تقييم الجاهزية للامتحان</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="quiz-play-screen" class="hidden space-y-6">
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                        <span id="quiz-level-tag" class="bg-amber-100 text-amber-800 text-xs font-black px-3 py-1 rounded-full">A1</span>
+                        <span id="quiz-q-num" class="text-xs font-extrabold text-slate-500">السؤال 1 من 5</span>
+                    </div>
+                    <h3 id="quiz-question" class="text-lg sm:text-xl font-extrabold text-slate-800 leading-relaxed">السؤال هنا</h3>
+                    <div id="quiz-options" class="space-y-3"></div>
+                    <div id="quiz-feedback" class="hidden p-4 rounded-2xl text-sm font-bold"></div>
+                    <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden w-full py-3.5 bg-slate-900 text-white rounded-2xl font-extrabold hover:bg-slate-800 shadow-md transition">
+                        السؤال التالي <i class="fa-solid fa-arrow-left mr-1"></i>
+                    </button>
+                </div>
+
+                <div id="quiz-end-screen" class="hidden text-center space-y-5 py-6">
+                    <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-3xl flex items-center justify-center mx-auto text-3xl">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3 class="text-2xl font-black text-slate-800">انتهى الاختبار بنجاح!</h3>
+                    <p id="quiz-final-score" class="text-lg font-extrabold text-emerald-600">نتيجتك: 5 من 5</p>
+                    <button onclick="resetQuizScreen()" class="px-8 py-3.5 bg-slate-900 text-white rounded-2xl font-extrabold text-sm hover:bg-slate-800 shadow-md transition">
+                        إجراء اختبار آخر
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- إشعار عائم للنقاط -->
+    <div id="toast" class="fixed bottom-5 left-5 bg-slate-900/95 backdrop-blur-md text-white px-5 py-3.5 rounded-2xl shadow-xl border border-slate-700 text-xs font-extrabold transform translate-y-24 opacity-0 transition-all duration-300 z-50 flex items-center gap-2.5">
+        <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-900 flex items-center justify-center"><i class="fa-solid fa-star text-xs"></i></span>
+        <span id="toast-msg">+10 نقاط</span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // قاعدة البيانات الشاملة للتطبيق (A0 - A2 الكامل)
+        // =========================================================================
+        
+        // 1. الأبجدية الكاملة (30 حرف)
+        const alphabetData = [
+            { l: "A a", s: "آ", sp: false }, { l: "B b", s: "ب", sp: false }, { l: "C c", s: "تس", sp: false },
+            { l: "D d", s: "د", sp: false }, { l: "E e", s: "إيه", sp: false }, { l: "F f", s: "إف", sp: false },
+            { l: "G g", s: "غ/ج", sp: false }, { l: "H h", s: "ها", sp: false }, { l: "I i", s: "إي", sp: false },
+            { l: "J j", s: "يوت", sp: false }, { l: "K k", s: "كا", sp: false }, { l: "L l", s: "إل", sp: false },
+            { l: "M m", s: "إم", sp: false }, { l: "N n", s: "إن", sp: false }, { l: "O o", s: "أو", sp: false },
+            { l: "P p", s: "بيه", sp: false }, { l: "Q q", s: "كو", sp: false }, { l: "R r", s: "إر", sp: false },
+            { l: "S s", s: "إس", sp: false }, { l: "T t", s: "تيه", sp: false }, { l: "U u", s: "أو مضمومة", sp: false },
+            { l: "V v", s: "فاو", sp: false }, { l: "W w", s: "فيه (V)", sp: false }, { l: "X x", s: "إكس", sp: false },
+            { l: "Y y", s: "إبسيلون", sp: false }, { l: "Z z", s: "تسيت", sp: false },
+            { l: "Ä ä", s: "إيه ممالة", sp: true }, { l: "Ö ö", s: "أو ممالة", sp: true },
+            { l: "Ü ü", s: "إي مضمومة", sp: true }, { l: "ß", s: "إس تسييت (ss)", sp: true }
+        ];
+
+        const phoneticsData = [
+            { combo: "ei", sound: "آي", ex: "eins", meaning: "واحد" },
+            { combo: "ie", sound: "إي طويلة", ex: "Sieben", meaning: "سبعة" },
+            { combo: "eu / äu", sound: "أوي", ex: "Deutsch", meaning: "ألماني" },
+            { combo: "sch", sound: "ش", ex: "Schule", meaning: "مدرسة" },
+            { combo: "sp / st", sound: "شب / شت", ex: "Sport / Stadt", meaning: "رياضة / مدينة" },
+            { combo: "ch (بعد a,o,u)", sound: "خ", ex: "Buch", meaning: "كتاب" },
+            { combo: "ch (بعد i,e)", sound: "ش خفيفة", ex: "ich", meaning: "أنا" },
+            { combo: "ig (في النهاية)", sound: "يش", ex: "wichtig", meaning: "مهم" }
+        ];
+
+        const numbersData = [
+            { n: "0", w: "null" }, { n: "1", w: "eins" }, { n: "2", w: "zwei" }, { n: "3", w: "drei" },
+            { n: "4", w: "vier" }, { n: "5", w: "fünf" }, { n: "6", w: "sechs" }, { n: "7", w: "sieben" },
+            { n: "8", w: "acht" }, { n: "9", w: "neun" }, { n: "10", w: "zehn" }, { n: "11", w: "elf" },
+            { n: "12", w: "zwölf" }, { n: "20", w: "zwanzig" }, { n: "50", w: "fünfzig" }, { n: "100", w: "hundert" }
+        ];
+
+        const daysData = [
+            { de: "Montag", ar: "الإثنين" }, { de: "Dienstag", ar: "الثلاثاء" }, { de: "Mittwoch", ar: "الأربعاء" },
+            { de: "Donnerstag", ar: "الخميس" }, { de: "Freitag", ar: "الجمعة" }, { de: "Samstag", ar: "السبت" },
+            { de: "Sonntag", ar: "الأحد" }, { de: "Januar", ar: "يناير" }, { de: "Mai", ar: "مايو" },
+            { de: "August", ar: "أغسطس" }, { de: "Oktober", ar: "أكتوبر" }, { de: "Dezember", ar: "ديسمبر" }
+        ];
+
+        // 2. قاموس المفردات الشامل (10 مواضيع رئيسية للامتحان)
+        const vocabData = [
+            { cat: "basics", level: "A1", article: "", color: "text-slate-700", word: "Guten Morgen", meaning: "صباح الخير", exDe: "Guten Morgen, wie geht es Ihnen?", exAr: "صباح الخير، كيف حال حضرتك؟" },
+            { cat: "basics", level: "A1", article: "", color: "text-slate-700", word: "Entschuldigung", meaning: "عذراً / آسف", exDe: "Entschuldigung, wie spät ist es?", exAr: "عذراً، كم الساعة؟" },
+            { cat: "basics", level: "A1", article: "der", color: "text-blue-600", word: "Geburtstag", meaning: "عيد الميلاد", exDe: "Herzlichen Glückwunsch zum Geburtstag!", exAr: "تهانينا القلبية بعيد الميلاد!" },
+            { cat: "basics", level: "A1", article: "die", color: "text-rose-600", word: "Uhrzeit", meaning: "التوقيت / الساعة", exDe: "Können Sie mir bitte die Uhrzeit sagen?", exAr: "هل يمكنك إخباري بالوقت من فضلك؟" },
+            { cat: "basics", level: "A2", article: "die", color: "text-rose-600", word: "Einladung", meaning: "دعوة", exDe: "Vielen Dank für die Einladung zur Party.", exAr: "شكراً جزيلاً على الدعوة للحفلة." },
+            { cat: "basics", level: "A2", article: "das", color: "text-emerald-600", word: "Geschenk", meaning: "هدية", exDe: "Ich kaufe ein Geschenk für meinen Freund.", exAr: "أشتري هدية لصديقي." },
+
+            { cat: "family", level: "A1", article: "die", color: "text-rose-600", word: "Familie", meaning: "العائلة", exDe: "Meine Familie wohnt in Rabat.", exAr: "عائلتي تسكن في الرباط." },
+            { cat: "family", level: "A1", article: "die", color: "text-rose-600", word: "Eltern", meaning: "الوالدان (جمع)", exDe: "Meine Eltern besuchen mich am Wochenende.", exAr: "والداي يزورانني في نهاية الأسبوع." },
+            { cat: "family", level: "A1", article: "der", color: "text-blue-600", word: "Bruder", meaning: "الأخ", exDe: "Ich habe einen jüngeren Bruder.", exAr: "لدي أخ أصغر." },
+            { cat: "family", level: "A1", article: "die", color: "text-rose-600", word: "Schwester", meaning: "الأخت", exDe: "Meine Schwester studiert Medizin.", exAr: "أختي تدرس الطب." },
+            { cat: "family", level: "A2", article: "der", color: "text-blue-600", word: "Nachbar", meaning: "الجار", exDe: "Unser Nachbar ist sehr hilfsbereit.", exAr: "جارنا متعاون جداً." },
+            { cat: "family", level: "A2", article: "die", color: "text-rose-600", word: "Hochzeit", meaning: "الزفاف", exDe: "Nächsten Monat feiern wir unsere Hochzeit.", exAr: "الشهر القادم نحتفل بزفافنا." },
+
+            { cat: "housing", level: "A1", article: "die", color: "text-rose-600", word: "Wohnung", meaning: "الشقة", exDe: "Die Wohnung hat drei Zimmer und einen Balkon.", exAr: "الشقة بها ثلاث غرف وشرفة." },
+            { cat: "housing", level: "A1", article: "die", color: "text-rose-600", word: "Küche", meaning: "المطبخ", exDe: "Wir kochen zusammen in der Küche.", exAr: "نحن نطبخ معاً في المطبخ." },
+            { cat: "housing", level: "A1", article: "das", color: "text-emerald-600", word: "Bett", meaning: "السرير", exDe: "Das Bett ist sehr bequem.", exAr: "السرير مريح جداً." },
+            { cat: "housing", level: "A2", article: "die", color: "text-rose-600", word: "Miete", meaning: "الإيجار", exDe: "Die Miete kostet 600 Euro warm.", exAr: "الإيجار يكلف 600 يورو شاملاً التدفئة." },
+            { cat: "housing", level: "A2", article: "der", color: "text-blue-600", word: "Vermieter", meaning: "صاحب المنزل / المؤجر", exDe: "Ich muss heute den Vermieter anrufen.", exAr: "يجب أن أتصل بالمؤجر اليوم." },
+            { cat: "housing", level: "A2", article: "der", color: "text-blue-600", word: "Umzug", meaning: "الانتقال (من سكن لآخر)", exDe: "Am Samstag machen wir den Umzug.", exAr: "يوم السبت سنقوم بالانتقال للسكن الجديد." },
+
+            { cat: "food", level: "A1", article: "das", color: "text-emerald-600", word: "Frühstück", meaning: "الفطور", exDe: "Zum Frühstück trinke ich Kaffee mit Milch.", exAr: "على الفطور أشرب قهوة بالحليب." },
+            { cat: "food", level: "A1", article: "das", color: "text-emerald-600", word: "Gemüse", meaning: "الخضروات", exDe: "Frisches Gemüse ist sehr gesund.", exAr: "الخضروات الطازجة صحية جداً." },
+            { cat: "food", level: "A1", article: "die", color: "text-rose-600", word: "Rechnung", meaning: "الفاتورة", exDe: "Herr Ober, die Rechnung bitte!", exAr: "يا نادل، الفاتورة من فضلك!" },
+            { cat: "food", level: "A2", article: "die", color: "text-rose-600", word: "Speisekarte", meaning: "قائمة الطعام", exDe: "Können Sie mir bitte die Speisekarte bringen?", exAr: "هل يمكنك إحضار قائمة الطعام لي من فضلك؟" },
+            { cat: "food", level: "A2", article: "das", color: "text-emerald-600", word: "Trinkgeld", meaning: "البقشيش", exDe: "Wir geben dem Kellner 2 Euro Trinkgeld.", exAr: "نعطي النادل 2 يورو كبقشيش." },
+
+            { cat: "shopping", level: "A1", article: "das", color: "text-emerald-600", word: "Geld", meaning: "المال / النقود", exDe: "Ich habe leider kein Bargeld dabei.", exAr: "للأسف ليس معي نقود ورقية." },
+            { cat: "shopping", level: "A1", article: "die", color: "text-rose-600", word: "Jacke", meaning: "السترة / الجاكيت", exDe: "Diese blaue Jacke gefällt mir gut.", exAr: "هذه السترة الزرقاء تعجبني كثيراً." },
+            { cat: "shopping", level: "A2", article: "die", color: "text-rose-600", word: "Größe", meaning: "المقاس", exDe: "Haben Sie diese Hose auch in Größe M?", exAr: "هل لديكم هذا البنطال بمقاس M أيضاً؟" },
+            { cat: "shopping", level: "A2", article: "der", color: "text-blue-600", word: "Kassenbon", meaning: "إيصال الدفع", exDe: "Behalten Sie den Kassenbon zum Umtauschen.", exAr: "احتفظ بإيصال الدفع للاستبدال." },
+            { cat: "shopping", level: "A2", article: "das", color: "text-emerald-600", word: "Angebot", meaning: "عرض تجاري / تخفيض", exDe: "Die Schuhe sind heute im Angebot.", exAr: "الأحذية عليها عرض تخفيض اليوم." },
+
+            { cat: "travel", level: "A1", article: "der", color: "text-blue-600", word: "Bahnhof", meaning: "محطة القطار", exDe: "Der Zug fährt vom Hauptbahnhof ab.", exAr: "ينطلق القطار من المحطة الرئيسية." },
+            { cat: "travel", level: "A1", article: "die", color: "text-rose-600", word: "Fahrkarte", meaning: "تذكرة السفر", exDe: "Ich kaufe eine Fahrkarte am Automaten.", exAr: "أشتري تذكرة من الآلة." },
+            { cat: "travel", level: "A2", article: "die", color: "text-rose-600", word: "Verspätung", meaning: "تأخير", exDe: "Der Zug hat 15 Minuten Verspätung.", exAr: "القطار متأخر 15 دقيقة." },
+            { cat: "travel", level: "A2", article: "der", color: "text-blue-600", word: "Koffer", meaning: "حقيبة السفر", exDe: "Mein Koffer ist sehr schwer.", exAr: "حقيبة سفري ثقيلة جداً." },
+            { cat: "travel", level: "A2", article: "die", color: "text-rose-600", word: "Sehenswürdigkeit", meaning: "معلم سياحي", exDe: "In Berlin gibt es viele Sehenswürdigkeiten.", exAr: "يوجد في برلين العديد من المعالم السياحية." },
+            { cat: "travel", level: "A2", article: "der", color: "text-blue-600", word: "Ausflug", meaning: "نزهة / رحلة قصيرة", exDe: "Am Sonntag machen wir einen Ausflug ans Meer.", exAr: "يوم الأحد سنقوم برحلة إلى البحر." },
+
+            { cat: "work", level: "A1", article: "der", color: "text-blue-600", word: "Beruf", meaning: "المهنة", exDe: "Was sind Sie von Beruf?", exAr: "ما هي مهنتك؟" },
+            { cat: "work", level: "A2", article: "die", color: "text-rose-600", word: "Bewerbung", meaning: "طلب توظيف", exDe: "Ich habe gestern eine Bewerbung geschickt.", exAr: "أرسلت طلب توظيف بالأمس." },
+            { cat: "work", level: "A2", article: "der", color: "text-blue-600", word: "Lebenslauf", meaning: "السيرة الذاتية (CV)", exDe: "Mein Lebenslauf ist jetzt aktuell.", exAr: "سيرتي الذاتية محدثة الآن." },
+            { cat: "work", level: "A2", article: "die", color: "text-rose-600", word: "Prüfung", meaning: "الامتحان", exDe: "Nächste Woche habe ich die Deutschprüfung A2.", exAr: "الأسبوع القادم لدي امتحان اللغة الألمانية A2." },
+            { cat: "work", level: "A2", article: "der", color: "text-blue-600", word: "Kollege", meaning: "زميل العمل", exDe: "Meine Kollegen sind sehr freundlich.", exAr: "زملائي في العمل ودودون جداً." },
+
+            { cat: "health", level: "A1", article: "der", color: "text-blue-600", word: "Arzt", meaning: "الطبيب", exDe: "Ich muss heute zum Arzt gehen.", exAr: "يجب أن أذهب إلى الطبيب اليوم." },
+            { cat: "health", level: "A2", article: "der", color: "text-blue-600", word: "Termin", meaning: "موعد", exDe: "Ich möchte einen Termin vereinbaren.", exAr: "أود تحديد موعد." },
+            { cat: "health", level: "A2", article: "die", color: "text-rose-600", word: "Apotheke", meaning: "الصيدلية", exDe: "Die Medikamente bekomme ich in der Apotheke.", exAr: "أحصل على الأدوية من الصيدلية." },
+            { cat: "health", level: "A2", article: "die", color: "text-rose-600", word: "Erkältung", meaning: "نزلة برد / زكام", exDe: "Er liegt mit einer starken Erkältung im Bett.", exAr: "هو مستلقٍ في السرير بسبب نزلة برد قوية." },
+            { cat: "health", level: "A2", article: "die", color: "text-rose-600", word: "Krankenkasse", meaning: "التأمين الصحي", exDe: "Bitte zeigen Sie Ihre Karte von der Krankenkasse.", exAr: "يرجى إظهار بطاقة التأمين الصحي الخاصة بك." },
+
+            { cat: "weather", level: "A1", article: "das", color: "text-emerald-600", word: "Wetter", meaning: "الطقس", exDe: "Heute ist das Wetter sonnig und warm.", exAr: "اليوم الطقس مشمس ودافئ." },
+            { cat: "weather", level: "A2", article: "der", color: "text-blue-600", word: "Regenschirm", meaning: "المظلة", exDe: "Nimm einen Regenschirm mit, es regnet!", exAr: "خذ مظلة معك، إنها تمطر!" },
+            { cat: "weather", level: "A2", article: "das", color: "text-emerald-600", word: "Gewitter", meaning: "عاصفة رعدية", exDe: "Am Abend gibt es ein starkes Gewitter.", exAr: "في المساء ستكون هناك عاصفة رعدية قوية." },
+
+            { cat: "verbs", level: "A1", article: "", color: "text-purple-600", word: "einkaufen", meaning: "يتسوق (فعل منفصل)", exDe: "Ich kaufe im Supermarkt ein.", exAr: "أتسوق في السوبرماركت." },
+            { cat: "verbs", level: "A2", article: "", color: "text-purple-600", word: "sich freuen auf", meaning: "يتطلع بشوق إلى", exDe: "Ich freue mich auf den Urlaub.", exAr: "أتطلع بشوق إلى العطلة." },
+            { cat: "verbs", level: "A2", article: "", color: "text-purple-600", word: "empfehlen", meaning: "ينصح / يوصي", exDe: "Welches Restaurant können Sie empfehlen?", exAr: "بأي مطعم يمكنك أن تنصح؟" },
+            { cat: "verbs", level: "A2", article: "", color: "text-purple-600", word: "umziehen", meaning: "ينتقل من سكن / يغير ملابسه", exDe: "Wir ziehen nächste Woche nach München um.", exAr: "سننتقل الأسبوع القادم إلى ميونخ." },
+            { cat: "verbs", level: "A2", article: "", color: "text-slate-700", word: "pünktlich", meaning: "دقيق في المواعيد", exDe: "In Deutschland ist es wichtig, pünktlich zu sein.", exAr: "في ألمانيا من المهم أن تكون دقيقاً في المواعيد." },
+            { cat: "verbs", level: "A2", article: "", color: "text-slate-700", word: "zufrieden", meaning: "راضٍ / مقتنع", exDe: "Ich bin mit meiner neuen Arbeit sehr zufrieden.", exAr: "أنا راضٍ جداً عن عملي الجديد." }
+        ];
+
+        // 3. المحادثات اليومية الشاملة (8 مواقف كاملة لامتحان Sprechen A2)
+        const dialoguesData = [
+            {
+                id: "intro", title: "1. التعارف في الامتحان", level: "A1",
+                lines: [
+                    { speaker: "Prüfer", side: "left", de: "Guten Tag! Erzählen Sie bitte etwas über sich.", ar: "نهارك سعيد! حدثني قليلاً عن نفسك من فضلك." },
+                    { speaker: "Du", side: "right", de: "Guten Tag! Ich heiße Youssef, bin 26 Jahre alt und komme aus Marokko.", ar: "نهارك سعيد! اسمي يوسف، عمري 26 سنة وأنا من المغرب." },
+                    { speaker: "Du", side: "right", de: "Ich wohne seit einem Jahr in Frankfurt und lerne Deutsch.", ar: "أسكن منذ عام في فرانكفورت وأتعلم الألمانية." },
+                    { speaker: "Prüfer", side: "left", de: "Was machen Sie beruflich und was sind Ihre Hobbys?", ar: "ماذا تعمل وما هي هواياتك؟" },
+                    { speaker: "Du", side: "right", de: "Ich bin Ingenieur von Beruf. In meiner Freizeit spiele ich Fußball und lese Bücher.", ar: "أنا مهندس. في وقت فراغي ألعب كرة القدم وأقرأ الكتب." }
+                ]
+            },
+            {
+                id: "planning", title: "2. التخطيط المشترك (جزء 3)", level: "A2",
+                lines: [
+                    { speaker: "Partner A", side: "left", de: "Hallo! Unser Freund Karim hat am Samstag Geburtstag. Wir wollen eine Party organisieren.", ar: "مرحباً! صديقنا كريم عيد ميلاده يوم السبت. نريد تنظيم حفلة." },
+                    { speaker: "Partner B", side: "right", de: "Das ist eine super Idee! Wo sollen wir feiern? Bei mir zu Hause?", ar: "هذه فكرة رائعة! أين يجب أن نحتفل؟ في منزلي؟" },
+                    { speaker: "Partner A", side: "left", de: "Ja, gern! Deine Wohnung ist groß. Wann fangen wir an?", ar: "نعم بكل سرور! شقتك كبيرة. متى نبدأ؟" },
+                    { speaker: "Partner B", side: "right", de: "Um 19 Uhr. Ich kümmere mich um die Getränke und Musik. Kannst du einen Kuchen backen?", ar: "الساعة 7 مساءً. سأهتم بالمشروبات والموسيقى. هل يمكنك خبز كعكة؟" },
+                    { speaker: "Partner A", side: "left", de: "Kein Problem, ich mache einen Schokoladenkuchen. Und was kaufen wir als Geschenk?", ar: "لا مشكلة، سأصنع كعكة شوكولاتة. وماذا نشتري كهدية؟" },
+                    { speaker: "Partner B", side: "right", de: "Wie wäre es mit einem Buch oder einer Uhr? Treffen wir uns morgen um 16 Uhr in der Stadt.", ar: "ما رأيك بكتاب أو ساعة؟ لنتقابل غداً الساعة 4 في المدينة." }
+                ]
+            },
+            {
+                id: "apartment", title: "3. البحث عن شقة", level: "A2",
+                lines: [
+                    { speaker: "Mieter", side: "right", de: "Guten Tag, ich rufe wegen der Wohnungsanzeige an. Ist die Wohnung noch frei?", ar: "نهارك سعيد، أتصل بخصوص إعلان الشقة. هل الشقة لا تزال شاغرة؟" },
+                    { speaker: "Vermieter", side: "left", de: "Ja, sie ist noch frei. Sie hat zwei Zimmer, Küche, Bad und ist 55 Quadratmeter groß.", ar: "نعم، لا تزال شاغرة. بها غرفتان ومطبخ وحمام ومساحتها 55 متراً مربعاً." },
+                    { speaker: "Mieter", side: "right", de: "Wie hoch ist die Warmmiete und wann kann ich die Wohnung besichtigen?", ar: "كم يبلغ الإيجار الشامل ومتى يمكنني معاينة الشقة؟" },
+                    { speaker: "Vermieter", side: "left", de: "Die Miete beträgt 650 Euro inklusive Nebenkosten. Sie können morgen um 17 Uhr vorbeikommen.", ar: "الإيجار 650 يورو شاملاً المصاريف الإضافية. يمكنك الحضور غداً الساعة 5 مساءً." }
+                ]
+            },
+            {
+                id: "doctor", title: "4. عند الطبيب", level: "A2",
+                lines: [
+                    { speaker: "Arzt", side: "left", de: "Guten Tag! Was fehlt Ihnen denn?", ar: "نهارك سعيد! ممّ تشكو؟" },
+                    { speaker: "Patient", side: "right", de: "Ich habe seit zwei Tagen starke Halsschmerzen, Husten und Fieber.", ar: "لدي منذ يومين ألم قوي في الحلق وسعال وحمى." },
+                    { speaker: "Arzt", side: "left", de: "Machen Sie bitte den Mund auf. Ja, Ihr Hals ist ganz rot. Sie haben eine Grippe.", ar: "افتح فمك من فضلك. نعم، حلقك محمر تماماً. لديك إنفلونزا." },
+                    { speaker: "Patient", side: "right", de: "Brauche ich eine Krankschreibung für meinen Arbeitgeber?", ar: "هل أحتاج إلى إجازة مرضية لجهة عملي؟" },
+                    { speaker: "Arzt", side: "left", de: "Ja, ich schreibe Sie bis Freitag krank. Nehmen Sie diese Tabletten dreimal täglich.", ar: "نعم، سأعطيك إجازة مرضية حتى الجمعة. خذ هذه الأقراص ثلاث مرات يومياً." }
+                ]
+            },
+            {
+                id: "shopping", title: "5. التسوق للملابس", level: "A1",
+                lines: [
+                    { speaker: "Verkäuferin", side: "left", de: "Kann ich Ihnen helfen?", ar: "هل يمكنني مساعدتك؟" },
+                    { speaker: "Kunde", side: "right", de: "Ja, bitte. Ich suche einen warmen Wintermantel.", ar: "نعم من فضلك. أبحث عن معطف شتوي دافئ." },
+                    { speaker: "Verkäuferin", side: "left", de: "Welche Größe haben Sie und welche Farbe möchten Sie?", ar: "ما هو مقاسك وأي لون تفضل؟" },
+                    { speaker: "Kunde", side: "right", de: "Ich habe Größe L, am liebsten in Schwarz oder Dunkelblau. Wo kann ich ihn anprobieren?", ar: "مقاسي L، ويفضل باللون الأسود أو الأزرق الداكن. أين يمكنني قياسه؟" },
+                    { speaker: "Verkäuferin", side: "left", de: "Die Umkleidekabinen sind dort hinten rechts.", ar: "غرف القياس هناك في الخلف على اليمين." }
+                ]
+            },
+            {
+                id: "cafe", title: "6. في المطعم", level: "A1",
+                lines: [
+                    { speaker: "Kellner", side: "left", de: "Guten Abend! Haben Sie reserviert?", ar: "مساء الخير! هل لديكم حجز؟" },
+                    { speaker: "Gast", side: "right", de: "Nein, haben Sie noch einen Tisch für zwei Personen frei?", ar: "لا، هل لديكم طاولة شاغرة لشخصين؟" },
+                    { speaker: "Kellner", side: "left", de: "Ja, bitte nehmen Sie dort am Fenster Platz. Hier ist die Speisekarte.", ar: "نعم، تفضلوا بالجلوس هناك بجانب النافذة. تفضلوا قائمة الطعام." },
+                    { speaker: "Gast", side: "right", de: "Danke! Wir nehmen zweimal Hähnchen mit Reis und eine Flasche Mineralwasser.", ar: "شكراً! سنأخذ وجبتين دجاج مع الأرز وزجاجة مياه معدنية." }
+                ]
+            },
+            {
+                id: "hotel", title: "7. حجز فندق", level: "A2",
+                lines: [
+                    { speaker: "Gast", side: "right", de: "Guten Tag, ich habe ein Doppelzimmer auf den Namen Mansour reserviert.", ar: "نهارك سعيد، لقد حجزت غرفة مزدوجة باسم منصور." },
+                    { speaker: "Rezeption", side: "left", de: "Einen Moment bitte... Ja, für drei Nächte mit Frühstück. Füllen Sie bitte dieses Formular aus.", ar: "لحظة من فضلك... نعم، لثلاث ليالٍ مع الإفطار. يرجى ملء هذه الاستمارة." },
+                    { speaker: "Gast", side: "right", de: "Gibt es hier kostenloses WLAN und wann gibt es Frühstück?", ar: "هل يوجد واي فاي مجاني هنا ومتى موعد الإفطار؟" },
+                    { speaker: "Rezeption", side: "left", de: "Das Passwort steht auf Ihrer Zimmerkarte. Frühstück gibt es von 7 bis 10 Uhr.", ar: "كلمة المرور مكتوبة على بطاقة غرفتك. الإفطار من الساعة 7 إلى 10 صباحاً." }
+                ]
+            },
+            {
+                id: "directions", title: "8. السؤال عن الطريق", level: "A1",
+                lines: [
+                    { speaker: "Tourist", side: "right", de: "Entschuldigung, wie komme ich am besten zum Museum?", ar: "عذراً، ما هي أفضل طريقة للوصول إلى المتحف؟" },
+                    { speaker: "Passant", side: "left", de: "Nehmen Sie die U-Bahn Linie 3 bis zur Station 'Zentrum'.", ar: "خذ مترو الأنفاق خط 3 حتى محطة 'المركز'." },
+                    { speaker: "Tourist", side: "right", de: "Muss ich umsteigen?", ar: "هل يجب أن أبدل القطار؟" },
+                    { speaker: "Passant", side: "left", de: "Nein, die Bahn fährt direkt dorthin. Es dauert nur zehn Minuten.", ar: "لا، القطار يذهب مباشرة إلى هناك. يستغرق الأمر عشر دقائق فقط." }
+                ]
+            }
+        ];
+
+        // 4. موسوعة القواعد الكاملة (16 قاعدة تغطي كل منهج A1 و A2)
+        const grammarRules = [
+            {
+                level: "A1", title: "1. تصريف الأفعال المنتظمة وغير المنتظمة (Präsens)",
+                desc: "نحذف (en) من مصدر الفعل ونضيف النهايات: ich (-e), du (-st), er/sie/es (-t), wir (-en), ihr (-t), sie/Sie (-en).",
+                examples: [
+                    { de: "ich lerne / du lernst / er lernt", ar: "أتعلم / تتعلم / يتعلم (فعل منتظم)" },
+                    { de: "ich spreche / du sprichst / er spricht", ar: "أتحدث / تتحدث / يتحدث (تغير حرف العلة e -> i)" },
+                    { de: "ich fahre / du fährst / er fährt", ar: "أسافر / تسافر / يسافر (تغير a -> ä)" }
+                ]
+            },
+            {
+                level: "A1", title: "2. أفعال الكينونة والملكية (sein & haben)",
+                desc: "أهم فعلين في اللغة الألمانية وتصريفهما شاذ تماماً ويجب حفظهما:",
+                examples: [
+                    { de: "ich bin, du bist, er ist, wir sind, ihr seid, sie sind", ar: "فعل الكينونة (يكون)" },
+                    { de: "ich habe, du hast, er hat, wir haben, ihr habt, sie haben", ar: "فعل الملكية (يملك)" }
+                ]
+            },
+            {
+                level: "A1", title: "3. ترتيب الجملة الخبرية والاستفهامية (Satzbau)",
+                desc: "في الجملة الخبرية يأتي الفعل المصرف دائماً في المركز الثاني. في سؤال (نعم/لا) يأتي الفعل في المركز الأول.",
+                examples: [
+                    { de: "Heute lerne ich Deutsch.", ar: "اليوم أتعلم الألمانية. (الفعل lerne في المركز الثاني)" },
+                    { de: "Kommst du aus Ägypten?", ar: "هل أنت من مصر؟ (سؤال يبدأ بالفعل)" },
+                    { de: "Woher kommst du?", ar: "من أين أنت؟ (سؤال يبدأ بأداة استفهام W-Frage)" }
+                ]
+            },
+            {
+                level: "A1", title: "4. أدوات التعريف والتنكير والجمع (Artikel & Plural)",
+                desc: "المذكر (der / ein)، المحايد (das / ein)، المؤنث (die / eine)، والجمع دائماً (die) ولا يوجد له أداة تنكير.",
+                examples: [
+                    { de: "der Mann -> die Männer", ar: "الرجل -> الرجال" },
+                    { de: "das Kind -> die Kinder", ar: "الطفل -> الأطفال" },
+                    { de: "die Frau -> die Frauen", ar: "المرأة -> النساء" }
+                ]
+            },
+            {
+                level: "A1", title: "5. حالة النصب / المفعول به (Akkusativ)",
+                desc: "تتغير أداة المذكر فقط من (der -> den) ومن (ein -> einen). باقي الأدوات (das, die) تبقى كما هي.",
+                examples: [
+                    { de: "Ich kaufe einen Tisch (der Tisch).", ar: "أشتري طاولة. (مفعول به مذكر)" },
+                    { de: "Er trinkt den Kaffee.", ar: "هو يشرب القهوة." },
+                    { de: "Wir besuchen unsere Freunde.", ar: "نحن نزور أصدقاءنا." }
+                ]
+            },
+            {
+                level: "A1", title: "6. النفي باستخدام (nicht) و (kein)",
+                desc: "نستخدم (kein/keine) لنفي الأسماء النكرة، و(nicht) لنفي الأفعال والصفات والأسماء المعرفة.",
+                examples: [
+                    { de: "Ich habe keine Geschwister.", ar: "ليس لدي إخوة. (نفي اسم نكرة)" },
+                    { de: "Das ist nicht mein Auto.", ar: "هذه ليست سيارتي. (نفي اسم معرف)" },
+                    { de: "Sie kommt heute nicht.", ar: "هي لن تأتي اليوم. (نفي فعل)" }
+                ]
+            },
+            {
+                level: "A1", title: "7. الأفعال المساعدة (Modalverben)",
+                desc: "يأتي الفعل المساعد مصرفاً في المركز الثاني، ويذهب الفعل الأساسي إلى نهاية الجملة في صيغة المصدر.",
+                examples: [
+                    { de: "Ich kann sehr gut schwimmen.", ar: "أستطيع السباحة جيداً جداً. (können)" },
+                    { de: "Wir müssen für die Prüfung lernen.", ar: "يجب أن ندرس للامتحان. (müssen)" },
+                    { de: "Darf ich hier rauchen?", ar: "هل يُسمح لي بالتدخين هنا؟ (dürfen)" }
+                ]
+            },
+            {
+                level: "A1", title: "8. الأفعال المنفصلة (Trennbare Verben)",
+                desc: "أفعال تتكون من بادئة + فعل. عند التصريف يذهب الجزء الأول إلى نهاية الجملة تماماً.",
+                examples: [
+                    { de: "einkaufen -> Ich kaufe im Supermarkt ein.", ar: "يتسوق -> أتسوق في السوبرماركت." },
+                    { de: "aufstehen -> Er steht um 7 Uhr auf.", ar: "يستيقظ -> يستيقظ الساعة 7." },
+                    { de: "anrufen -> Rufst du mich morgen an?", ar: "يتصل -> هل ستتصل بي غداً؟" }
+                ]
+            },
+            {
+                level: "A2", title: "9. الزمن الماضي التام (Perfekt)",
+                desc: "يُستخدم في المحادثة للتحدث عن الماضي: (haben أو sein) في المركز الثاني + (Partizip II) في نهاية الجملة.",
+                examples: [
+                    { de: "Ich habe gestern Pizza gegessen.", ar: "أكلت بيتزا بالأمس. (مع haben)" },
+                    { de: "Wir sind nach Berlin geflogen.", ar: "سافرنا بالطائرة إلى برلين. (مع sein للحركة)" },
+                    { de: "Er hat seine Hausaufgaben gemacht.", ar: "لقد أنجز واجباته المنزلية." }
+                ]
+            },
+            {
+                level: "A2", title: "10. الماضي البسيط (Präteritum) للأفعال المساعدة",
+                desc: "في المحادثة نستخدم الماضي البسيط خاصة مع (sein -> war) و (haben -> hatte) والأفعال المساعدة (wollte, konnte).",
+                examples: [
+                    { de: "Gestern war ich sehr müde.", ar: "بالأمس كنت متعباً جداً." },
+                    { de: "Früher hatte ich kein Auto.", ar: "في السابق لم يكن لدي سيارة." },
+                    { de: "Ich konnte nicht kommen.", ar: "لم أستطع المجيء." }
+                ]
+            },
+            {
+                level: "A2", title: "11. حالة الجر (Dativ) وحروف الجر الخاصة بها",
+                desc: "حروف الجر (mit, bei, zu, aus, nach, von, seit) تأخذ دائماً Dativ. الأدوات تصبح: (dem / der / dem / den + n للجمع).",
+                examples: [
+                    { de: "Ich fahre mit dem Bus zur Arbeit.", ar: "أذهب بالحافلة إلى العمل." },
+                    { de: "Ich wohne seit einem Jahr hier.", ar: "أسكن هنا منذ سنة." },
+                    { de: "Das Buch gehört dem Lehrer.", ar: "الكتاب يخص المعلم." }
+                ]
+            },
+            {
+                level: "A2", title: "12. حروف الجر المتغيرة (Wechselpräpositionen)",
+                desc: "الحروف (in, an, auf, unter, über, vor, hinter, neben, zwischen) تأخذ Akkusativ مع الحركة (Wohin?) و Dativ مع السكون (Wo?).",
+                examples: [
+                    { de: "Ich lege das Buch auf den Tisch. (Wohin? -> Akk)", ar: "أضع الكتاب على الطاولة. (حركة)" },
+                    { de: "Das Buch liegt auf dem Tisch. (Wo? -> Dativ)", ar: "الكتاب موضوع على الطاولة. (سكون)" }
+                ]
+            },
+            {
+                level: "A2", title: "13. الجمل الفرعية (Nebensätze: weil, dass, wenn)",
+                desc: "أدوات الربط هذه ترسل الفعل المصرف إلى نهاية الجملة الفرعية تماماً، ونضع فاصلة قبلها.",
+                examples: [
+                    { de: "Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.", ar: "أتعلم الألمانية، لأنني أريد العمل في ألمانيا." },
+                    { de: "Ich hoffe, dass du bald gesund wirst.", ar: "آمل أن تتحسن صحتك قريباً." },
+                    { de: "Wenn es regnet, bleibe ich zu Hause.", ar: "عندما تمطر، أبقى في المنزل." }
+                ]
+            },
+            {
+                level: "A2", title: "14. الأفعال الانعكاسية (Reflexive Verben)",
+                desc: "أفعال تحتاج إلى ضمير انعكاسي (mich, dich, sich, uns, euch, sich) يعود على الفاعل.",
+                examples: [
+                    { de: "Ich freue mich auf das Wochenende.", ar: "أنا سعيد (متشوق) لنهاية الأسبوع." },
+                    { de: "Beeil dich bitte, der Zug fährt ab!", ar: "أسرع من فضلك، القطار سينطلق!" },
+                    { de: "Wir interessieren uns für Kunst.", ar: "نحن مهتمون بالفن." }
+                ]
+            },
+            {
+                level: "A2", title: "15. المقارنة والتفضيل (Komparativ & Superlativ)",
+                desc: "للمقارنة نضيف (er + als)، وللتساوي نستخدم (so ... wie)، وللتفضيل (am + sten).",
+                examples: [
+                    { de: "Mein Bruder ist älter als ich.", ar: "أخي أكبر سناً مني." },
+                    { de: "Deutsch ist genauso wichtig wie Englisch.", ar: "الألمانية مهمة تماماً مثل الإنجليزية." },
+                    { de: "Am besten lerne ich am Morgen.", ar: "أفضل وقت أتعلم فيه هو الصباح." }
+                ]
+            },
+            {
+                level: "A2", title: "16. صيغة الطلب المؤدب (Konjunktiv II: hätte, wäre, könnte)",
+                desc: "تُستخدم للتعبير عن الأمنيات أو الطلب بأدب ولباقة في المواقف الرسمية.",
+                examples: [
+                    { de: "Ich hätte gern eine Tasse Kaffee.", ar: "أود فنجاناً من القهوة من فضلك." },
+                    { de: "Könnten Sie mir bitte helfen?", ar: "هل يمكنك مساعدتي من فضلك؟ (بأدب شديد)" },
+                    { de: "Ich wäre gern im Urlaub.", ar: "أتمنى لو كنت في عطلة." }
+                ]
+            }
+        ];
+
+        // 5. نماذج امتحان الكتابة والقراءة (Schreiben & Lesen A2)
+        const writingTemplates = [
+            {
+                title: "نموذج 1: الاعتذار عن موعد (شبه رسمي)",
+                task: "لديك موعد عند الطبيب أو مع زميل، ولا تستطيع الحضور. اعتذر واقترح موعداً جديداً.",
+                de: "Sehr geehrter Herr Müller,\n\nich habe morgen um 10:00 Uhr einen Termin bei Ihnen. Leider kann ich nicht kommen, weil ich plötzlich krank geworden bin. Entschuldigen Sie bitte die Umstände. Könnten wir den Termin auf nächsten Montag um 11:00 Uhr verschieben?\n\nVielen Dank im Voraus.\nMit freundlichen Grüßen\nAhmed Alami",
+                ar: "السيد مولر المحترم،\nلدي موعد عندكم غداً الساعة 10:00. للأسف لا أستطيع الحضور لأنني مرضت فجأة. أعتذر عن الإزعاج. هل يمكننا تأجيل الموعد إلى يوم الإثنين القادم الساعة 11:00؟\nشكراً جزيلاً مقدماً.\nمع أطيب التحيات، أحمد العلمي"
+            },
+            {
+                title: "نموذج 2: قبول دعوة لحفلة (صديق)",
+                task: "دعاك صديقك لحفلة عيد ميلاده. اشكره، وافق على الدعوة، واسأله ماذا تحضر معك.",
+                de: "Liebe Sara,\n\nvielen Dank für deine Einladung zu deiner Geburtstagsparty am Samstag! Ich freue mich sehr darüber und komme natürlich sehr gern. Soll ich einen Kuchen oder Getränke mitbringen? Sag mir bitte kurz Bescheid.\n\nBis Samstag!\nLiebe Grüße\nDein Karim",
+                ar: "عزيزتي سارة،\nشكراً جزيلاً على دعوتك لحفلة عيد ميلادك يوم السبت! أنا سعيد جداً بذلك وسآتي بكل سرور طبعاً. هل أحضر معي كعكة أم مشروبات؟ أخبريني باختصار من فضلك.\nأراكِ يوم السبت!\nتحياتي الحارة، كريم"
+            },
+            {
+                title: "نموذج 3: الاستفسار عن كورس لغة (رسمي)",
+                task: "تريد التسجيل في معهد لغة. اسأل عن موعد بداية الكورس، السعر، وأوقات الدوام.",
+                de: "Sehr geehrte Damen und Herren,\n\nich interessiere mich für einen Deutschkurs auf dem Niveau A2. Wann beginnt der nächste Kurs und wie viel kostet er? Findet der Unterricht am Vormittag oder am Abend statt?\n\nIch freue mich auf Ihre Antwort.\nMit freundlichen Grüßen\nSalma Bennani",
+                ar: "سيداتي وسادتي المحترمون،\nأنا مهتمة بدورة لغة ألمانية في مستوى A2. متى تبدأ الدورة القادمة وكم تكلفتها؟ هل تُقام الدروس في الصباح أم في المساء؟\nأتطلع إلى ردكم.\nمع أطيب التحيات، سلمى بناني"
+            }
+        ];
+
+        const readingExercises = [
+            {
+                title: "نص قراءة نموذجي (Lesen Teil 1 - A2)",
+                text: "Hallo! Ich bin Lukas und arbeite als Koch in einem Restaurant in München. Meine Arbeit beginnt um 14 Uhr und endet um 22 Uhr. Deshalb schlafe ich morgens lange. Am Vormittag gehe ich oft joggen oder kaufe auf dem Markt frisches Gemüse ein. Am Montag habe ich frei, dann besuche ich meine Eltern auf dem Land.",
+                question: "متى يذهب لوكاس للتسوق؟",
+                options: ["في المساء بعد العمل", "في الصباح (قبل الظهر)", "يوم الإثنين عند والديه"],
+                correct: 1,
+                explanation: "في النص: 'Am Vormittag gehe ich oft joggen oder kaufe auf dem Markt frisches Gemüse ein.'"
+            },
+            {
+                title: "إعلان في الصحيفة (Lesen Teil 2 - A2)",
+                text: "Sprachschule 'Dialog': Neue Abendkurse für Deutsch A2 und B1! Unterricht: Dienstag und Donnerstag von 18:30 bis 21:00 Uhr. Preis: 280 Euro für 8 Wochen. Anmeldung bis Freitag im Büro oder online.",
+                question: "كم مرة في الأسبوع تُقام الدروس؟",
+                options: ["مرتان في الأسبوع (الثلاثاء والخميس)", "كل يوم في المساء", "يوم الجمعة فقط"],
+                correct: 0,
+                explanation: "في النص: 'Unterricht: Dienstag und Donnerstag' أي يومي الثلاثاء والخميس."
+            }
+        ];
+
+        // 6. تدريبات بناء الجمل (Satzbau)
+        const sentenceBuilderData = [
+            { ar: "أنا أتعلم اللغة الألمانية منذ شهرين.", words: ["Ich", "lerne", "seit", "zwei", "Monaten", "Deutsch."] },
+            { ar: "غداً سنسافر بالقطار إلى برلين.", words: ["Morgen", "fahren", "wir", "mit", "dem", "Zug", "nach", "Berlin."] },
+            { ar: "أنا سعيد لأن الطقس اليوم جميل.", words: ["Ich", "bin", "glücklich,", "weil", "das", "Wetter", "heute", "schön", "ist."] },
+            { ar: "هل يمكنك مساعدتي من فضلك؟", words: ["Können", "Sie", "mir", "bitte", "helfen?"] },
+            { ar: "بالأمس أكلت بيتزا في المطعم.", words: ["Gestern", "habe", "ich", "im", "Restaurant", "Pizza", "gegessen."] },
+            { ar: "أستيقظ كل يوم في الساعة السابعة.", words: ["Ich", "stehe", "jeden", "Tag", "um", "sieben", "Uhr", "auf."] }
+        ];
+
+        // 7. بنك أسئلة الاختبار الشامل
+        const quizBank = [
+            { lvl: "A1", q: "ما هي أداة التعريف الصحيحة لكلمة (Tisch - طاولة)؟", opts: ["das Tisch", "die Tisch", "der Tisch"], ans: 2, exp: "كلمة Tisch مذكر، وأداتها der." },
+            { lvl: "A1", q: "أكمل الجملة: Ich _____ aus Marokko.", opts: ["kommst", "komme", "kommt"], ans: 1, exp: "مع الضمير ich ينتهي الفعل بـ e (komme)." },
+            { lvl: "A1", q: "كيف تنفي الجملة: Ich habe _____ Auto. (ليس لدي سيارة)", opts: ["nicht", "kein", "keine"], ans: 1, exp: "كلمة Auto محايد (das Auto)، لذا ننفيها بـ kein." },
+            { lvl: "A1", q: "أين يقع الفعل المصرف في الجملة الخبرية الألمانية؟", opts: ["في المركز الأول", "في المركز الثاني", "في نهاية الجملة"], ans: 1, exp: "قاعدة ذهبية: الفعل المصرف دائماً في المركز الثاني." },
+            { lvl: "A1", q: "اختر التصريف الصحيح: Er _____ sehr gut Deutsch.", opts: ["sprechen", "spricht", "sprecht"], ans: 1, exp: "الفعل sprechen يتغير حرف العلة فيه مع er إلى i (spricht)." },
+            { lvl: "A2", q: "أكمل في الزمن الماضي (Perfekt): Wir _____ nach Berlin geflogen.", opts: ["haben", "sind", "waren"], ans: 1, exp: "الفعل fliegen يدل على انتقال وحركة، لذا يأخذ الفعل المساعد sein (sind)." },
+            { lvl: "A2", q: "اختر الأداة الصحيحة بعد حرف الجر (mit): Ich fahre mit _____ Bus.", opts: ["der", "den", "dem"], ans: 2, exp: "حرف الجر mit يأخذ دائماً Dativ، وكلمة Bus (der) تصبح dem." },
+            { lvl: "A2", q: "أين يذهب الفعل بعد أداة الربط (weil)؟", opts: ["بعد weil مباشرة", "في نهاية الجملة", "في المركز الثاني"], ans: 1, exp: "أدوات الربط (weil, dass, wenn) ترسل الفعل المصرف إلى نهاية الجملة." },
+            { lvl: "A2", q: "اختر الضمير الانعكاسي الصحيح: Ich freue _____ auf den Urlaub.", opts: ["mir", "mich", "sich"], ans: 1, exp: "الفعل sich freuen يأخذ الضمير الانعكاسي mich مع الضمير ich." },
+            { lvl: "A2", q: "كيف تطلب قهوة بأدب (Konjunktiv II)؟", opts: ["Ich will Kaffee.", "Ich hätte gern einen Kaffee.", "Gib mir Kaffee."], ans: 1, exp: "صيغة Ich hätte gern... هي الصيغة المهذبة للطلب." }
+        ];
+
+        // =========================================================================
+        // منطق التطبيق والتفاعل + الحفظ التلقائي (LocalStorage)
+        // =========================================================================
+        let xp = parseInt(localStorage.getItem('deutschpro_xp')) || 0;
+        let filteredVocab = [...vocabData];
+        let cardIdx = 0;
+        let isFlipped = false;
+        let currentDiagIdx = 0;
+        let builderIdx = 0;
+        let builderSelectedWords = [];
+        let activeQuiz = [];
+        let quizIdx = 0;
+        let quizScore = 0;
+
+        // النطق الصوتي الألماني
+        function speakGerman(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'de-DE';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // نظام النقاط وشريط التقدم
+        function addXP(pts, msg) {
+            xp += pts;
+            localStorage.setItem('deutschpro_xp', xp);
+            updateXPDisplay();
+            showToast(`${msg} (+${pts} نقطة)`);
+        }
+
+        function updateXPDisplay() {
+            document.getElementById('xp-counter').innerText = xp;
+            const badge = document.getElementById('level-badge');
+            const bar = document.getElementById('xp-progress-bar');
+            
+            let pct = Math.min(100, Math.max(5, (xp / 300) * 100));
+            bar.style.width = `${pct}%`;
+
+            if (xp >= 300) badge.innerHTML = `<i class="fa-solid fa-crown text-amber-400"></i> جاهز لامتحان A2`;
+            else if (xp >= 150) badge.innerHTML = `<i class="fa-solid fa-medal"></i> مستوى A2`;
+            else if (xp >= 50) badge.innerHTML = `<i class="fa-solid fa-medal"></i> مستوى A1`;
+            else badge.innerHTML = `<i class="fa-solid fa-seedling"></i> مبتدئ A0`;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 2500);
+        }
+
+        // التنقل بين الأقسام
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`section-${tabId}`).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-900', 'text-white', 'shadow-md', 'shadow-slate-900/10');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.add('bg-slate-900', 'text-white', 'shadow-md', 'shadow-slate-900/10');
+            activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        }
+
+        // تهيئة القسم 1: الأساسيات
+        function initBasics() {
+            const alphaGrid = document.getElementById('alphabet-grid');
+            alphabetData.forEach(item => {
+                const style = item.sp ? 'bg-amber-50 border-amber-300 text-amber-900 hover:bg-amber-100' : 'bg-slate-50 border-slate-200/80 text-slate-800 hover:bg-slate-100';
+                const letterOnly = item.l.split(' ')[0];
+                alphaGrid.innerHTML += `
+                    <button onclick="speakGerman('${letterOnly}')" class="p-3 rounded-2xl border ${style} text-center transition-all hover:scale-105 active:scale-95 flex flex-col items-center justify-center shadow-2xs">
+                        <span class="text-base sm:text-lg font-black german-text">${item.l}</span>
+                        <span class="text-[10px] font-bold text-slate-500 mt-0.5">${item.s}</span>
+                    </button>
+                `;
+            });
+
+            const phonGrid = document.getElementById('phonetics-grid');
+            phoneticsData.forEach(p => {
+                phonGrid.innerHTML += `
+                    <div onclick="speakGerman('${p.ex}')" class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-blue-400 hover:bg-blue-50/30 cursor-pointer flex justify-between items-center transition-all group">
+                        <div>
+                            <span class="text-lg font-black text-blue-600 german-text">${p.combo}</span>
+                            <span class="text-xs font-bold text-slate-500 block mt-0.5">يُنطق: <strong class="text-slate-800">${p.sound}</strong></span>
+                        </div>
+                        <div class="text-left">
+                            <span class="text-sm font-extrabold german-text text-slate-800 block group-hover:text-blue-600 transition">${p.ex} <i class="fa-solid fa-volume-high text-xs text-blue-500 ml-1"></i></span>
+                            <span class="text-xs text-slate-500">${p.meaning}</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const numGrid = document.getElementById('numbers-grid');
+            numbersData.forEach(num => {
+                numGrid.innerHTML += `
+                    <button onclick="speakGerman('${num.w}')" class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-400 hover:bg-emerald-50/30 text-center transition">
+                        <span class="text-base font-black text-emerald-600 block german-text">${num.n}</span>
+                        <span class="text-xs font-bold text-slate-700 german-text">${num.w}</span>
+                    </button>
+                `;
+            });
+
+            const daysGrid = document.getElementById('days-grid');
+            daysData.forEach(d => {
+                daysGrid.innerHTML += `
+                    <button onclick="speakGerman('${d.de}')" class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-purple-400 hover:bg-purple-50/30 text-center transition">
+                        <span class="text-xs font-extrabold text-slate-800 block german-text">${d.de}</span>
+                        <span class="text-[11px] font-semibold text-slate-500">${d.ar}</span>
+                    </button>
+                `;
+            });
+        }
+
+        // تهيئة القسم 2: القاموس والبطاقات
+        function filterVocab() {
+            const cat = document.getElementById('vocab-category-select').value;
+            const search = document.getElementById('vocab-search').value.toLowerCase().trim();
+            
+            filteredVocab = vocabData.filter(v => {
+                const matchCat = (cat === 'all' || v.cat === cat);
+                const matchSearch = !search || 
+                    v.word.toLowerCase().includes(search) || 
+                    v.meaning.includes(search) || 
+                    v.exDe.toLowerCase().includes(search);
+                return matchCat && matchSearch;
+            });
+
+            if (filteredVocab.length === 0) {
+                filteredVocab = [{ cat: "none", level: "-", article: "", color: "text-slate-400", word: "Keine Ergebnisse", meaning: "لا توجد نتائج مطابقة", exDe: "-", exAr: "-" }];
+            }
+
+            cardIdx = 0;
+            renderVocabCard();
+            renderVocabTable();
+        }
+
+        function toggleVocabView(view) {
+            if (view === 'cards') {
+                document.getElementById('vocab-cards-view').classList.remove('hidden');
+                document.getElementById('vocab-list-view').classList.add('hidden');
+                document.getElementById('btn-view-cards').className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm transition";
+                document.getElementById('btn-view-list').className = "px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+            } else {
+                document.getElementById('vocab-cards-view').classList.add('hidden');
+                document.getElementById('vocab-list-view').classList.remove('hidden');
+                document.getElementById('btn-view-list').className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm transition";
+                document.getElementById('btn-view-cards').className = "px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+            }
+        }
+
+        function renderVocabCard() {
+            const item = filteredVocab[cardIdx];
+            const inner = document.getElementById('flashcard-inner');
+            isFlipped = false;
+            inner.classList.remove('rotate-y-180');
+
+            setTimeout(() => {
+                document.getElementById('card-badge').innerText = item.level;
+                const artEl = document.getElementById('card-article');
+                artEl.innerText = item.article;
+                artEl.className = `text-xl font-extrabold block mb-1 german-text ${item.color}`;
+                document.getElementById('card-word').innerText = item.word;
+                document.getElementById('card-meaning').innerText = item.meaning;
+                document.getElementById('card-example-de').innerText = item.exDe;
+                document.getElementById('card-example-ar').innerText = item.exAr;
+                document.getElementById('card-progress').innerText = `${cardIdx + 1} / ${filteredVocab.length}`;
+            }, 100);
+        }
+
+        function renderVocabTable() {
+            const tbody = document.getElementById('vocab-table-body');
+            tbody.innerHTML = '';
+            filteredVocab.forEach(item => {
+                const fullDe = item.article ? `${item.article} ${item.word}` : item.word;
+                tbody.innerHTML += `
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td class="p-4"><span class="bg-slate-100 text-slate-800 text-xs font-black px-2.5 py-1 rounded-lg">${item.level}</span></td>
+                        <td class="p-4 font-extrabold german-text ${item.color}">${fullDe}</td>
+                        <td class="p-4 text-slate-800 font-bold">${item.meaning}</td>
+                        <td class="p-4 text-xs german-text text-slate-500 hidden sm:table-cell">${item.exDe}</td>
+                        <td class="p-4 text-center">
+                            <button onclick="speakGerman('${fullDe.replace(/'/g, "\\'")}')" class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 hover:bg-amber-500 hover:text-white inline-flex items-center justify-center transition">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function flipCard() {
+            isFlipped = !isFlipped;
+            document.getElementById('flashcard-inner').classList.toggle('rotate-y-180');
+        }
+        function nextCard() {
+            cardIdx = (cardIdx + 1) % filteredVocab.length;
+            renderVocabCard();
+            addXP(2, "مراجعة مفردة");
+        }
+        function prevCard() {
+            cardIdx = (cardIdx - 1 + filteredVocab.length) % filteredVocab.length;
+            renderVocabCard();
+        }
+        function speakCurrentCard() {
+            const item = filteredVocab[cardIdx];
+            speakGerman(`${item.article} ${item.word}`);
+        }
+        function speakCurrentExample() {
+            speakGerman(filteredVocab[cardIdx].exDe);
+        }
+
+        // تهيئة القسم 3: المحادثات اليومية (تصميم فقاعات الدردشة)
+        function initDialogues() {
+            const tabsContainer = document.getElementById('dialogue-tabs');
+            dialoguesData.forEach((d, idx) => {
+                const activeClass = idx === 0 ? 'bg-slate-900 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200';
+                tabsContainer.innerHTML += `
+                    <button onclick="selectDialogue(${idx}, this)" class="diag-tab-btn px-4 py-2 rounded-2xl text-xs font-bold transition ${activeClass}">
+                        ${d.title}
+                    </button>
+                `;
+            });
+            renderDialogue(0);
+        }
+
+        function selectDialogue(idx, btnEl) {
+            currentDiagIdx = idx;
+            document.querySelectorAll('.diag-tab-btn').forEach(b => {
+                b.className = "diag-tab-btn px-4 py-2 rounded-2xl text-xs font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200";
+            });
+            btnEl.className = "diag-tab-btn px-4 py-2 rounded-2xl text-xs font-bold transition bg-slate-900 text-white shadow-sm";
+            renderDialogue(idx);
+        }
+
+        function renderDialogue(idx) {
+            const diag = dialoguesData[idx];
+            document.getElementById('diag-level').innerText = diag.level;
+            document.getElementById('diag-title').innerText = diag.title;
+            const msgBox = document.getElementById('dialogue-messages');
+            msgBox.innerHTML = '';
+
+            diag.lines.forEach(line => {
+                const isRight = line.side === 'right';
+                const alignClass = isRight ? 'justify-start' : 'justify-end';
+                const bubbleStyle = isRight 
+                    ? 'bg-white border-slate-200 text-slate-800 rounded-tr-none' 
+                    : 'bg-slate-900 border-slate-800 text-white rounded-tl-none';
+                const subTextStyle = isRight ? 'text-slate-500' : 'text-slate-300';
+                const badgeStyle = isRight ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-500/20 text-amber-300';
+
+                msgBox.innerHTML += `
+                    <div class="flex ${alignClass}">
+                        <div onclick="speakGerman('${line.de.replace(/'/g, "\\'")}')" class="max-w-[85%] sm:max-w-[75%] p-4 rounded-3xl border shadow-xs cursor-pointer hover:scale-[1.01] transition-transform ${bubbleStyle}">
+                            <div class="flex justify-between items-center gap-4 mb-1.5">
+                                <span class="text-[11px] font-black px-2.5 py-0.5 rounded-full ${badgeStyle}">${line.speaker}</span>
+                                <i class="fa-solid fa-volume-high text-xs ${isRight ? 'text-emerald-600' : 'text-amber-400'}"></i>
+                            </div>
+                            <p class="font-bold german-text text-sm sm:text-base leading-relaxed">${line.de}</p>
+                            <p class="text-xs mt-1.5 pt-1.5 border-t ${isRight ? 'border-slate-100' : 'border-slate-800'} ${subTextStyle}">${line.ar}</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function playFullDialogue() {
+            const fullText = dialoguesData[currentDiagIdx].lines.map(l => l.de).join(' ... ');
+            speakGerman(fullText);
+            addXP(5, "الاستماع لمحادثة كاملة");
+        }
+
+        // تهيئة القسم 4: القواعد
+        function renderGrammar(filterLevel = 'all') {
+            const grid = document.getElementById('grammar-grid');
+            grid.innerHTML = '';
+            grammarRules.filter(r => filterLevel === 'all' || r.level === filterLevel).forEach(rule => {
+                let examplesHtml = '';
+                rule.examples.forEach(ex => {
+                    examplesHtml += `
+                        <div onclick="speakGerman('${ex.de.replace(/'/g, "\\'")}')" class="p-3 bg-slate-50 rounded-2xl border border-slate-200/80 hover:border-purple-400 hover:bg-purple-50/30 cursor-pointer flex justify-between items-center gap-3 transition">
+                            <div>
+                                <p class="text-xs sm:text-sm font-extrabold german-text text-slate-800">${ex.de}</p>
+                                <p class="text-xs text-slate-500 mt-0.5">${ex.ar}</p>
+                            </div>
+                            <span class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-purple-600 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </span>
+                        </div>
+                    `;
+                });
+
+                const badgeColor = rule.level === 'A1' ? 'bg-amber-100 text-amber-800' : 'bg-purple-100 text-purple-800';
+                grid.innerHTML += `
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80 space-y-4 hover:shadow-md transition-shadow">
+                        <div class="flex justify-between items-start gap-3">
+                            <h3 class="text-base sm:text-lg font-black text-slate-800 leading-snug">${rule.title}</h3>
+                            <span class="${badgeColor} text-xs font-black px-3 py-1 rounded-full shrink-0">${rule.level}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed bg-slate-50/80 p-3.5 rounded-2xl">${rule.desc}</p>
+                        <div class="space-y-2">${examplesHtml}</div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterGrammar(lvl, btnEl) {
+            document.querySelectorAll('.gram-filter').forEach(b => {
+                b.className = "gram-filter px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+            });
+            if (btnEl) btnEl.className = "gram-filter px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm transition";
+            renderGrammar(lvl);
+        }
+
+        // تهيئة القسم 5: ورشة القراءة والكتابة (Schreiben & Lesen)
+        function initExamPrep() {
+            const wView = document.getElementById('exam-writing-view');
+            writingTemplates.forEach((tpl) => {
+                wView.innerHTML += `
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80 flex flex-col justify-between space-y-4">
+                        <div>
+                            <span class="bg-rose-100 text-rose-700 text-xs font-black px-3 py-1 rounded-full">Schreiben A2</span>
+                            <h3 class="text-base font-black text-slate-800 mt-3">${tpl.title}</h3>
+                            <p class="text-xs text-slate-600 mt-2 bg-slate-50 p-3 rounded-2xl border border-slate-100 leading-relaxed"><strong>المطلوب:</strong> ${tpl.task}</p>
+                        </div>
+                        <div class="bg-slate-900 text-white p-4 rounded-2xl relative">
+                            <button onclick="speakGerman(\`${tpl.de.replace(/\n/g, ' ')}\`)" class="absolute top-3 left-3 w-8 h-8 rounded-xl bg-amber-500 text-slate-900 flex items-center justify-center hover:bg-amber-400 transition" title="استمع للرسالة">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </button>
+                            <pre class="text-xs german-text whitespace-pre-wrap font-sans leading-relaxed pt-2">${tpl.de}</pre>
+                        </div>
+                        <div class="text-xs text-slate-600 bg-amber-50/70 p-3.5 rounded-2xl border border-amber-100 whitespace-pre-line leading-relaxed">
+                            ${tpl.ar}
+                        </div>
+                    </div>
+                `;
+            });
+
+            const rView = document.getElementById('exam-reading-view');
+            readingExercises.forEach((ex, rIdx) => {
+                let optsHtml = '';
+                ex.options.forEach((opt, oIdx) => {
+                    optsHtml += `
+                        <button onclick="checkReadingAns(${rIdx}, ${oIdx}, this)" class="read-opt-${rIdx} w-full text-right p-3.5 rounded-2xl border border-slate-200 hover:border-amber-500 text-xs font-bold transition">
+                            ${opt}
+                        </button>
+                    `;
+                });
+                rView.innerHTML += `
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-base font-black text-slate-800">${ex.title}</h3>
+                            <button onclick="speakGerman('${ex.text.replace(/'/g, "\\'")}')" class="px-3.5 py-2 bg-amber-100 text-amber-800 hover:bg-amber-200 rounded-xl text-xs font-bold transition">
+                                <i class="fa-solid fa-volume-high ml-1"></i> استمع للنص
+                            </button>
+                        </div>
+                        <p class="p-4 bg-slate-50 rounded-2xl border border-slate-200/80 text-sm german-text leading-relaxed text-slate-800 font-semibold">
+                            ${ex.text}
+                        </p>
+                        <div class="font-extrabold text-sm text-slate-800">${ex.question}</div>
+                        <div class="space-y-2.5">${optsHtml}</div>
+                        <div id="read-fb-${rIdx}" class="hidden p-3.5 rounded-2xl text-xs font-bold"></div>
+                    </div>
+                `;
+            });
+        }
+
+        function switchExamSub(sub, btn) {
+            document.querySelectorAll('.exam-sub-btn').forEach(b => b.className = "exam-sub-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition");
+            btn.className = "exam-sub-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm transition";
+            if (sub === 'writing') {
+                document.getElementById('exam-writing-view').classList.remove('hidden');
+                document.getElementById('exam-reading-view').classList.add('hidden');
+            } else {
+                document.getElementById('exam-writing-view').classList.add('hidden');
+                document.getElementById('exam-reading-view').classList.remove('hidden');
+            }
+        }
+
+        function checkReadingAns(rIdx, oIdx, btn) {
+            const ex = readingExercises[rIdx];
+            const fb = document.getElementById(`read-fb-${rIdx}`);
+            document.querySelectorAll(`.read-opt-${rIdx}`).forEach(b => b.classList.remove('bg-emerald-50', 'border-emerald-500', 'bg-rose-50', 'border-rose-500'));
+            
+            if (oIdx === ex.correct) {
+                btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-800');
+                fb.className = "p-3.5 rounded-2xl text-xs font-bold bg-emerald-100 text-emerald-800";
+                fb.innerText = `صحيح! ${ex.explanation}`;
+                addXP(10, "إجابة صحيحة في القراءة");
+            } else {
+                btn.classList.add('bg-rose-50', 'border-rose-500', 'text-rose-800');
+                fb.className = "p-3.5 rounded-2xl text-xs font-bold bg-rose-100 text-rose-800";
+                fb.innerText = "إجابة خاطئة، اقرأ النص مرة أخرى بتركيز.";
+            }
+            fb.classList.remove('hidden');
+        }
+
+        // تهيئة القسم 6: مختبر بناء الجمل
+        function initSentenceBuilder() {
+            const item = sentenceBuilderData[builderIdx];
+            document.getElementById('builder-progress').innerText = `${builderIdx + 1} / ${sentenceBuilderData.length}`;
+            document.getElementById('builder-target-ar').innerText = item.ar;
+            document.getElementById('builder-feedback').classList.add('hidden');
+            document.getElementById('builder-next-btn').classList.add('hidden');
+            builderSelectedWords = [];
+
+            const shuffled = [...item.words].sort(() => Math.random() - 0.5);
+            const pool = document.getElementById('builder-words-pool');
+            pool.innerHTML = '';
+            shuffled.forEach((word, i) => {
+                pool.innerHTML += `<button id="pool-w-${i}" onclick="selectBuilderWord('${word}', ${i})" class="px-4 py-2.5 bg-white border-2 border-slate-200 rounded-2xl font-bold text-sm text-slate-800 hover:border-indigo-500 hover:bg-indigo-50/40 shadow-2xs transition">${word}</button>`;
+            });
+            renderAnswerZone();
+        }
+
+        function selectBuilderWord(word, poolIdx) {
+            document.getElementById(`pool-w-${poolIdx}`).classList.add('hidden');
+            builderSelectedWords.push({ word, poolIdx });
+            renderAnswerZone();
+        }
+
+        function removeBuilderWord(ansIdx) {
+            const removed = builderSelectedWords.splice(ansIdx, 1)[0];
+            document.getElementById(`pool-w-${removed.poolIdx}`).classList.remove('hidden');
+            renderAnswerZone();
+        }
+
+        function renderAnswerZone() {
+            const zone = document.getElementById('builder-answer-zone');
+            if (builderSelectedWords.length === 0) {
+                zone.innerHTML = `<span class="text-slate-400 text-xs font-sans">اضغط على الكلمات في الأسفل لترتيبها هنا...</span>`;
+                return;
+            }
+            zone.innerHTML = '';
+            builderSelectedWords.forEach((obj, idx) => {
+                zone.innerHTML += `<button onclick="removeBuilderWord(${idx})" class="px-4 py-2 bg-indigo-600 text-white rounded-2xl font-bold text-sm hover:bg-rose-500 transition shadow-sm">${obj.word}</button>`;
+            });
+        }
+
+        function resetBuilder() { initSentenceBuilder(); }
+
+        function checkBuilderSentence() {
+            const target = sentenceBuilderData[builderIdx].words.join(' ');
+            const userSentence = builderSelectedWords.map(o => o.word).join(' ');
+            const fb = document.getElementById('builder-feedback');
+            fb.classList.remove('hidden');
+
+            if (userSentence === target) {
+                fb.className = "p-4 rounded-2xl text-sm font-bold text-center bg-emerald-100 text-emerald-800";
+                fb.innerHTML = `<i class="fa-solid fa-check-circle ml-1"></i> أحسنت! الجملة صحيحة تماماً.`;
+                speakGerman(target);
+                addXP(15, "بناء جملة صحيحة");
+                document.getElementById('builder-next-btn').classList.remove('hidden');
+            } else {
+                fb.className = "p-4 rounded-2xl text-sm font-bold text-center bg-rose-100 text-rose-800";
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark ml-1"></i> ترتيب غير صحيح، انتبه لموقع الفعل في الجملة!`;
+            }
+        }
+
+        function nextBuilderSentence() {
+            builderIdx = (builderIdx + 1) % sentenceBuilderData.length;
+            initSentenceBuilder();
+        }
+
+        // تهيئة القسم 7: الاختبارات
+        function startQuiz(level) {
+            activeQuiz = level === 'ALL' ? [...quizBank] : quizBank.filter(q => q.lvl === level);
+            activeQuiz.sort(() => Math.random() - 0.5);
+            quizIdx = 0;
+            quizScore = 0;
+            document.getElementById('quiz-start-screen').classList.add('hidden');
+            document.getElementById('quiz-end-screen').classList.add('hidden');
+            document.getElementById('quiz-play-screen').classList.remove('hidden');
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const q = activeQuiz[quizIdx];
+            document.getElementById('quiz-level-tag').innerText = `مستوى ${q.lvl}`;
+            document.getElementById('quiz-q-num').innerText = `السؤال ${quizIdx + 1} من ${activeQuiz.length}`;
+            document.getElementById('quiz-question').innerText = q.q;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            const optsDiv = document.getElementById('quiz-options');
+            optsDiv.innerHTML = '';
+            q.opts.forEach((opt, i) => {
+                optsDiv.innerHTML += `<button onclick="answerQuiz(${i}, this)" class="q-opt w-full text-right p-4 rounded-2xl border-2 border-slate-200 hover:border-amber-500 font-bold text-sm transition german-text">${opt}</button>`;
+            });
+        }
+
+        function answerQuiz(selectedIdx, btn) {
+            const q = activeQuiz[quizIdx];
+            const fb = document.getElementById('quiz-feedback');
+            document.querySelectorAll('.q-opt').forEach(b => b.disabled = true);
+
+            if (selectedIdx === q.ans) {
+                btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-800');
+                fb.className = "p-4 rounded-2xl text-xs font-bold bg-emerald-100 text-emerald-800";
+                fb.innerText = `إجابة صحيحة! ${q.exp}`;
+                quizScore++;
+                addXP(10, "إجابة صحيحة في الاختبار");
+            } else {
+                btn.classList.add('bg-rose-50', 'border-rose-500', 'text-rose-800');
+                document.querySelectorAll('.q-opt')[q.ans].classList.add('bg-emerald-50', 'border-emerald-500');
+                fb.className = "p-4 rounded-2xl text-xs font-bold bg-rose-100 text-rose-800";
+                fb.innerText = `خطأ! ${q.exp}`;
+            }
+            fb.classList.remove('hidden');
+            document.getElementById('quiz-next-btn').classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            quizIdx++;
+            if (quizIdx < activeQuiz.length) renderQuizQuestion();
+            else {
+                document.getElementById('quiz-play-screen').classList.add('hidden');
+                document.getElementById('quiz-end-screen').classList.remove('hidden');
+                document.getElementById('quiz-final-score').innerText = `نتيجتك النهائية: ${quizScore} من ${activeQuiz.length}`;
+            }
+        }
+
+        function resetQuizScreen() {
+            document.getElementById('quiz-end-screen').classList.add('hidden');
+            document.getElementById('quiz-start-screen').classList.remove('hidden');
+        }
+
+        // التشغيل الأولي
+        window.onload = () => {
+            updateXPDisplay();
+            initBasics();
+            renderVocabCard();
+            renderVocabTable();
+            initDialogues();
+            renderGrammar();
+            initExamPrep();
+            initSentenceBuilder();
+        };
+    </script>
+</body>
+</html>
